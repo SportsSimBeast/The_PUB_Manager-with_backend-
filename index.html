@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PUB Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="main-header">
+    <div class="header-content">
+      <div class="header-left">
+        <div class="logo-section">
+          <div class="logo-icon">📊</div>
+          <span class="header-title">PUB Manager</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="user-profile-wrapper">
+          <button class="user-profile-btn" onclick="toggleUserMenu(event)" title="User Profile">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span class="user-name" id="userName">User</span>
+            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          
+          <!-- User Dropdown Menu -->
+          <div class="user-menu" id="userMenu" onclick="event.stopPropagation()">
+            <div class="user-menu-header">
+              <div class="user-menu-avatar" id="userMenuAvatar">U</div>
+              <div class="user-menu-info">
+                <div class="user-menu-name" id="userMenuName">User Name</div>
+                <div class="user-menu-email" id="userMenuEmail">email@example.com</div>
+                <div class="user-menu-manager" id="userMenuManager">Manager: -</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="app-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Sidebar Toggle Button -->
+      <div class="sidebar-header">
+        <button class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Core Items -->
+        <div class="nav-section">
+          <a href="#" class="nav-item active" onclick="showSection('dashboard', event)">
+            <span class="nav-icon">📈</span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="#" class="nav-item" onclick="showSection('defects', event)">
+            <span class="nav-icon">🐛</span>
+            <span class="nav-label">Defects</span>
+            <span class="nav-badge" id="defectBadge">0</span>
+          </a>
+          <a href="#" class="nav-item" onclick="showSection('changeRequests', event)">
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">Change Requests</span>
+            <span class="nav-badge" id="crBadge">0</span>
+          </a>
+          <a href="#" class="nav-item" onclick="showSection('resolved', event)">
+            <span class="nav-icon">✅</span>
+            <span class="nav-label">Resolved Items</span>
+            <span class="nav-badge" id="resolvedBadge">0</span>
+          </a>
+        </div>
+
+        <!-- Backlog Section -->
+        <div style="height: 1px; background: var(--border); margin: var(--spacing-md) 0;"></div>
+        <button class="nav-section-header" onclick="toggleNavSection(this)">
+          <span class="section-toggle">▼</span>
+          <span style="flex: 1; text-align: left;">Backlog</span>
+        </button>
+        <div class="nav-section nav-collapsible" id="backlogSection">
+          <a href="#" class="nav-item" onclick="showSection('intakes', event)">
+            <span class="nav-icon">📥</span>
+            <span class="nav-label">Intakes</span>
+            <span class="nav-badge" id="intakeBadge">0</span>
+          </a>
+          <a href="#" class="nav-item" onclick="showSection('stories', event)">
+            <span class="nav-icon">📖</span>
+            <span class="nav-label">Stories</span>
+            <span class="nav-badge" id="storyBadge">0</span>
+          </a>
+          <a href="#" class="nav-item" onclick="showSection('epics', event)">
+            <span class="nav-icon">🎯</span>
+            <span class="nav-label">Epics</span>
+            <span class="nav-badge" id="epicBadge">0</span>
+          </a>
+          <a href="#" class="nav-item" onclick="showSection('tasks', event)">
+            <span class="nav-icon">✓</span>
+            <span class="nav-label">Tasks</span>
+            <span class="nav-badge" id="taskBadge">0</span>
+          </a>
+        </div>
+
+        <!-- User Settings Section -->
+        <div style="height: 1px; background: var(--border); margin: var(--spacing-md) 0;"></div>
+        <a href="#" class="nav-item" onclick="showSection('myProfile', event)">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">My Profile</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('editProfile', event)">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Edit Profile</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('myRoles', event)">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">My Roles</span>
+        </a>
+
+        <!-- Logout (Always at bottom) -->
+        <div style="flex: 1;"></div>
+        <div style="height: 1px; background: var(--border); margin: var(--spacing-md) 0;"></div>
+        <button class="nav-item logout-item" onclick="logout()" style="border-left: none; margin-bottom: var(--spacing-md);">
+          <span class="nav-icon">🚪</span>
+          <span class="nav-label">Logout</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Section -->
+      <section id="dashboard-section" class="section active">
+        <div class="section-header">
+          <h1>Dashboard</h1>
+          <p class="section-subtitle">Overview of your PUB Manager activities</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Stats Cards -->
+          <div class="stat-card">
+            <div class="stat-icon defect">🐛</div>
+            <div class="stat-content">
+              <div class="stat-label">Open Defects</div>
+              <div class="stat-value" id="openDefectsCount">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon cr">📝</div>
+            <div class="stat-content">
+              <div class="stat-label">Open Change Requests</div>
+              <div class="stat-value" id="openCRCount">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon resolved">✅</div>
+            <div class="stat-content">
+              <div class="stat-label">Resolved Items</div>
+              <div class="stat-value" id="resolvedCount">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon priority">⚡</div>
+            <div class="stat-content">
+              <div class="stat-label">High Priority Items</div>
+              <div class="stat-value" id="highPriorityCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions-section">
+          <h2>Quick Actions</h2>
+          <div class="quick-actions-grid">
+            <button class="action-card" onclick="navigateToPage('defect-add.html')">
+              <span class="action-icon">➕</span>
+              <span class="action-label">Add Defect</span>
+            </button>
+            <button class="action-card" onclick="navigateToPage('cr-add.html')">
+              <span class="action-icon">➕</span>
+              <span class="action-label">Add Change Request</span>
+            </button>
+            <button class="action-card" onclick="showSection('defects')">
+              <span class="action-icon">🔍</span>
+              <span class="action-label">View All Defects</span>
+            </button>
+            <button class="action-card" onclick="showSection('changeRequests')">
+              <span class="action-icon">🔍</span>
+              <span class="action-label">View All CRs</span>
+            </button>
+            <button class="action-card" onclick="navigateToPage('intake-add.html')">
+              <span class="action-icon">➕</span>
+              <span class="action-label">Add Intake</span>
+            </button>
+            <button class="action-card" onclick="navigateToPage('story-add.html')">
+              <span class="action-icon">➕</span>
+              <span class="action-label">Add Story</span>
+            </button>
+            <button class="action-card" onclick="navigateToPage('epic-add.html')">
+              <span class="action-icon">➕</span>
+              <span class="action-label">Add Epic</span>
+            </button>
+            <button class="action-card" onclick="navigateToPage('task-add.html')">
+              <span class="action-icon">➕</span>
+              <span class="action-label">Add Task</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity-section">
+          <h2>Recent Activity</h2>
+          <div class="activity-list" id="activityList">
+            <p class="empty-state">No recent activity yet</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Defects Section -->
+      <section id="defects-section" class="section">
+        <div class="section-header">
+          <h1>Defects</h1>
+          <p class="section-subtitle">Manage and track all defects</p>
+        </div>
+
+        <div class="section-actions">
+          <input type="text" id="defectSearchId" class="search-input" placeholder="Search by Defect ID..." />
+          <input type="text" id="defectSearchJira" class="search-input" placeholder="Search by JIRA ID..." />
+          <select id="defectStatusFilter" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="Not Started">Not Started</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Blocked">Blocked</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Code Review/Migration">Code Review/Migration</option>
+            <option value="Ready for Retest">Ready for Retest</option>
+            <option value="In QA testing">In QA testing</option>
+            <option value="Await UAT Verification">Await UAT Verification</option>
+            <option value="Await PROD Verification">Await PROD Verification</option>
+            <option value="Await PROD Migration">Await PROD Migration</option>
+            <option value="Failed">Failed</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Triage">Triage</option>
+            <option value="Withdrawn">Withdrawn</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Deferred">Deferred</option>
+          </select>
+          <select id="defectSortJira" class="filter-select">
+            <option value="">Sort by JIRA</option>
+            <option value="descending">Highest to Lowest</option>
+            <option value="ascending">Lowest to Highest</option>
+          </select>
+          <button class="btn btn-primary" onclick="navigateToPage('defect-add.html')">➕ Add Defect</button>
+          <button class="btn btn-secondary" onclick="exportDefects()">📥 Export CSV</button>
+        </div>
+
+        <div class="items-container" id="defectsList">
+          <p class="empty-state">No defects yet. Create your first defect to get started.</p>
+        </div>
+      </section>
+
+      <!-- Change Requests Section -->
+      <section id="changeRequests-section" class="section">
+        <div class="section-header">
+          <h1>Change Requests</h1>
+          <p class="section-subtitle">Manage and track all change requests</p>
+        </div>
+
+        <div class="section-actions">
+          <input type="text" id="crSearchId" class="search-input" placeholder="Search by CR ID..." />
+          <input type="text" id="crSearchJira" class="search-input" placeholder="Search by JIRA ID..." />
+          <select id="crStatusFilter" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="Not Started">Not Started</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Blocked">Blocked</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Code Review/Migration">Code Review/Migration</option>
+            <option value="Ready for Retest">Ready for Retest</option>
+            <option value="In QA testing">In QA testing</option>
+            <option value="Await UAT Verification">Await UAT Verification</option>
+            <option value="Await PROD Verification">Await PROD Verification</option>
+            <option value="Await PROD Migration">Await PROD Migration</option>
+            <option value="Failed">Failed</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Triage">Triage</option>
+            <option value="Withdrawn">Withdrawn</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Deferred">Deferred</option>
+          </select>
+          <select id="crSortJira" class="filter-select">
+            <option value="">Sort by JIRA</option>
+            <option value="descending">Highest to Lowest</option>
+            <option value="ascending">Lowest to Highest</option>
+          </select>
+          <button class="btn btn-primary" onclick="navigateToPage('cr-add.html')">➕ Add CR</button>
+          <button class="btn btn-secondary" onclick="exportChangeRequests()">📥 Export CSV</button>
+        </div>
+
+        <div class="items-container" id="crsList">
+          <p class="empty-state">No change requests yet. Create your first CR to get started.</p>
+        </div>
+      </section>
+
+      <!-- Intakes Section -->
+      <section id="intakes-section" class="section">
+        <div class="section-header">
+          <h1>Intakes</h1>
+          <p class="section-subtitle">Manage and track all intake requests</p>
+        </div>
+
+        <div class="section-actions">
+          <input type="text" id="intakeSearchId" class="search-input" placeholder="Search by Intake ID..." />
+          <input type="text" id="intakeSearchJira" class="search-input" placeholder="Search by JIRA ID..." />
+          <select id="intakeStatusFilter" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="In Review">In Review</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <button class="btn btn-primary" onclick="navigateToPage('intake-add.html')">➕ Add Intake</button>
+          <button class="btn btn-secondary" onclick="exportIntakes()">📥 Export CSV</button>
+        </div>
+
+        <div class="items-container" id="intakesList">
+          <p class="empty-state">No intakes yet. Create your first intake to get started.</p>
+        </div>
+      </section>
+
+      <!-- Stories Section -->
+      <section id="stories-section" class="section">
+        <div class="section-header">
+          <h1>Stories</h1>
+          <p class="section-subtitle">Manage and track all user stories</p>
+        </div>
+
+        <div class="section-actions">
+          <input type="text" id="storySearchId" class="search-input" placeholder="Search by Story ID..." />
+          <input type="text" id="storySearchJira" class="search-input" placeholder="Search by JIRA ID..." />
+          <select id="storyStatusFilter" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="Not Started">Not Started</option>
+            <option value="In Progress">In Progress</option>
+            <option value="In Review">In Review</option>
+            <option value="Testing">Testing</option>
+            <option value="Completed">Completed</option>
+            <option value="On Hold">On Hold</option>
+          </select>
+          <button class="btn btn-primary" onclick="navigateToPage('story-add.html')">➕ Add Story</button>
+          <button class="btn btn-secondary" onclick="exportStories()">📥 Export CSV</button>
+        </div>
+
+        <div class="items-container" id="storiesList">
+          <p class="empty-state">No stories yet. Create your first story to get started.</p>
+        </div>
+      </section>
+
+      <!-- Epics Section -->
+      <section id="epics-section" class="section">
+        <div class="section-header">
+          <h1>Epics</h1>
+          <p class="section-subtitle">Manage and track all epics</p>
+        </div>
+
+        <div class="section-actions">
+          <input type="text" id="epicSearchId" class="search-input" placeholder="Search by Epic ID..." />
+          <input type="text" id="epicSearchJira" class="search-input" placeholder="Search by JIRA ID..." />
+          <select id="epicStatusFilter" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="Planning">Planning</option>
+            <option value="In Progress">In Progress</option>
+            <option value="In Review">In Review</option>
+            <option value="Completed">Completed</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <button class="btn btn-primary" onclick="navigateToPage('epic-add.html')">➕ Add Epic</button>
+          <button class="btn btn-secondary" onclick="exportEpics()">📥 Export CSV</button>
+        </div>
+
+        <div class="items-container" id="epicsList">
+          <p class="empty-state">No epics yet. Create your first epic to get started.</p>
+        </div>
+      </section>
+
+      <!-- Tasks Section -->
+      <section id="tasks-section" class="section">
+        <div class="section-header">
+          <h1>Tasks</h1>
+          <p class="section-subtitle">Manage and track all tasks</p>
+        </div>
+
+        <div class="section-actions">
+          <input type="text" id="taskSearchId" class="search-input" placeholder="Search by Task ID..." />
+          <input type="text" id="taskSearchJira" class="search-input" placeholder="Search by JIRA ID..." />
+          <select id="taskStatusFilter" class="filter-select">
+            <option value="">All Statuses</option>
+            <option value="To Do">To Do</option>
+            <option value="In Progress">In Progress</option>
+            <option value="In Review">In Review</option>
+            <option value="Done">Done</option>
+            <option value="Blocked">Blocked</option>
+          </select>
+          <button class="btn btn-primary" onclick="navigateToPage('task-add.html')">➕ Add Task</button>
+          <button class="btn btn-secondary" onclick="exportTasks()">📥 Export CSV</button>
+        </div>
+
+        <div class="items-container" id="tasksList">
+          <p class="empty-state">No tasks yet. Create your first task to get started.</p>
+        </div>
+      </section>
+
+      <!-- My Profile Section -->
+      <section id="myProfile-section" class="section">
+        <div class="section-header">
+          <h1>My Profile</h1>
+          <p class="section-subtitle">View your profile information</p>
+        </div>
+        <div class="profile-display-card">
+          <div class="profile-info-group">
+            <label>Manager:</label>
+            <span id="displayProfileManager" class="profile-value">-</span>
+          </div>
+          <div class="profile-info-group">
+            <label>Name:</label>
+            <span id="displayProfileName" class="profile-value">-</span>
+          </div>
+          <div class="profile-info-group">
+            <label>Email:</label>
+            <span id="displayProfileEmail" class="profile-value">-</span>
+          </div>
+          <div class="profile-info-group">
+            <label>Department:</label>
+            <span id="displayProfileDepartment" class="profile-value">-</span>
+          </div>
+          <div class="profile-info-group">
+            <label>Member Since:</label>
+            <span id="displayProfileMemberSince" class="profile-value">-</span>
+          </div>
+          <div class="profile-info-group">
+            <label>Roles:</label>
+            <span id="displayProfileRoles" class="profile-value">-</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Edit Profile Section -->
+      <section id="editProfile-section" class="section">
+        <div class="section-header">
+          <h1>Edit Profile</h1>
+          <p class="section-subtitle">Update your profile information</p>
+        </div>
+        <div class="profile-form-card">
+          <form id="profileEditForm">
+            <div class="form-group">
+              <label class="form-label">Manager</label>
+              <input type="text" id="editProfileManager" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" id="editProfileName" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" id="editProfileEmail" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Department</label>
+              <input type="text" id="editProfileDepartment" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Roles</label>
+              <div class="roles-grid" id="editRolesGrid"></div>
+              <p class="form-help">Select one or more roles for this user.</p>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" onclick="saveProfileChanges()">Save Changes</button>
+              <button type="button" class="btn btn-secondary" onclick="resetProfileForm()">Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- My Roles Section -->
+      <section id="myRoles-section" class="section">
+        <div class="section-header">
+          <h1>My Roles</h1>
+          <p class="section-subtitle">View your assigned roles</p>
+        </div>
+        <div class="roles-display-card">
+          <div id="displayRolesList" class="roles-display-list"></div>
+        </div>
+      </section>
+
+      <!-- Resolved Section -->
+      <section id="resolved-section" class="section">
+        <div class="section-header">
+          <h1>Resolved Items</h1>
+          <p class="section-subtitle">View all resolved defects and change requests</p>
+        </div>
+
+        <div class="section-actions">
+          <button class="btn btn-secondary" onclick="exportResolvedItems()">📥 Export CSV</button>
+        </div>
+
+        <div class="items-container" id="resolvedList">
+          <p class="empty-state">No resolved items yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="userMenuOverlay" class="menu-overlay" onclick="closeUserMenu()"></div>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal" onclick="if(event.target.id === 'profileModal') closeModal('profileModal')">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>User Profile</h2>
+        <button class="modal-close" onclick="closeModal('profileModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-info">
+          <div class="info-group">
+            <label>Name:</label>
+            <span id="profileName">-</span>
+          </div>
+          <div class="info-group">
+            <label>Email:</label>
+            <span id="profileEmail">-</span>
+          </div>
+          <div class="info-group">
+            <label>Roles:</label>
+            <span id="profileRoles">-</span>
+          </div>
+          <div class="info-group">
+            <label>Department:</label>
+            <span id="profileDepartment">-</span>
+          </div>
+          <div class="info-group">
+            <label>Member Since:</label>
+            <span id="profileMemberSince">-</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('profileModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="modal" onclick="if(event.target.id === 'editProfileModal') closeModal('editProfileModal')">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Profile</h2>
+        <button class="modal-close" onclick="closeModal('editProfileModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editProfileForm">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" id="editName" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="editEmail" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Department</label>
+            <input type="text" id="editDepartment" class="form-input">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('editProfileModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roles Modal -->
+  <div id="rolesModal" class="modal" onclick="if(event.target.id === 'rolesModal') closeModal('rolesModal')">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>My Roles</h2>
+        <button class="modal-close" onclick="closeModal('rolesModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="rolesList" class="roles-list">
+          <p>No roles assigned</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('rolesModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Defect Modal -->
+  <div id="editDefectModal" class="modal" onclick="if(event.target.id === 'editDefectModal') closeModal('editDefectModal')">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Defect</h2>
+        <button class="modal-close" onclick="closeModal('editDefectModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editDefectForm">
+          <input type="hidden" id="editDefectId">
+          <div class="form-group">
+            <label class="form-label">JIRA ID</label>
+            <input type="text" id="editDefectJiraId" class="form-input" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <input type="text" id="editDefectTitle" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea id="editDefectDescription" class="form-input" style="min-height: 100px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select id="editDefectPriority" class="form-input">
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="editDefectStatus" class="form-input">
+              <option value="Not Started">Not Started</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Blocked">Blocked</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Code Review/Migration">Code Review/Migration</option>
+              <option value="Ready for Retest">Ready for Retest</option>
+              <option value="In QA testing">In QA testing</option>
+              <option value="Await UAT Verification">Await UAT Verification</option>
+              <option value="Await PROD Verification">Await PROD Verification</option>
+              <option value="Await PROD Migration">Await PROD Migration</option>
+              <option value="Failed">Failed</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Triage">Triage</option>
+              <option value="Withdrawn">Withdrawn</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Deferred">Deferred</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assignee</label>
+            <input type="text" id="editDefectAssignee" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Due Date</label>
+            <input type="date" id="editDefectDueDate" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Component/Module</label>
+            <input type="text" id="editDefectComponent" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Severity</label>
+            <select id="editDefectSeverity" class="form-input">
+              <option value="">Select Severity</option>
+              <option value="Blocker">Blocker</option>
+              <option value="Major">Major</option>
+              <option value="Minor">Minor</option>
+              <option value="Trivial">Trivial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Environment</label>
+            <select id="editDefectEnvironment" class="form-input">
+              <option value="">Select Environment</option>
+              <option value="Development">Development</option>
+              <option value="Staging">Staging</option>
+              <option value="Production">Production</option>
+              <option value="QA">QA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">JIRA Link</label>
+            <input type="url" id="editDefectJiraLink" class="form-input" placeholder="https://jira.example.com/browse/PROJ-1234">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('editDefectModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveDefect()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit CR Modal -->
+  <div id="editCRModal" class="modal" onclick="if(event.target.id === 'editCRModal') closeModal('editCRModal')">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit Change Request</h2>
+        <button class="modal-close" onclick="closeModal('editCRModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editCRForm">
+          <input type="hidden" id="editCRId">
+          <div class="form-group">
+            <label class="form-label">JIRA ID</label>
+            <input type="text" id="editCRJiraId" class="form-input" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <input type="text" id="editCRTitle" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea id="editCRDescription" class="form-input" style="min-height: 100px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select id="editCRPriority" class="form-input">
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="editCRStatus" class="form-input">
+              <option value="Not Started">Not Started</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Blocked">Blocked</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Code Review/Migration">Code Review/Migration</option>
+              <option value="Ready for Retest">Ready for Retest</option>
+              <option value="In QA testing">In QA testing</option>
+              <option value="Await UAT Verification">Await UAT Verification</option>
+              <option value="Await PROD Verification">Await PROD Verification</option>
+              <option value="Await PROD Migration">Await PROD Migration</option>
+              <option value="Failed">Failed</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Triage">Triage</option>
+              <option value="Withdrawn">Withdrawn</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Deferred">Deferred</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Change Type</label>
+            <select id="editCRChangeType" class="form-input">
+              <option value="">Select Type</option>
+              <option value="Enhancement">Enhancement</option>
+              <option value="Bug Fix">Bug Fix</option>
+              <option value="Configuration">Configuration</option>
+              <option value="Patch">Patch</option>
+              <option value="Infrastructure">Infrastructure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Impact Level</label>
+            <select id="editCRImpactLevel" class="form-input">
+              <option value="">Select Impact</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assignee</label>
+            <input type="text" id="editCRAssignee" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Affected Systems</label>
+            <input type="text" id="editCRaffectedSystems" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Due Date</label>
+            <input type="date" id="editCRDueDate" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Risk Level</label>
+            <select id="editCRRiskLevel" class="form-input">
+              <option value="">Select Risk Level</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">JIRA Link</label>
+            <input type="url" id="editCRJiraLink" class="form-input" placeholder="https://jira.example.com/browse/CR-1234">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('editCRModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveCR()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api-service.js"></script>
+  <script src="app-firestore.js"></script>
+</body>
+</html>

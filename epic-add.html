@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Epic - PUB Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .form-page-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .form-section {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .form-section-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: var(--spacing-lg);
+      color: var(--text-primary);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 2px solid var(--secondary);
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: var(--spacing-md);
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 768px) {
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="main-header">
+    <div class="header-content">
+      <div class="header-left">
+        <div class="logo-section">
+          <div class="logo-icon">📊</div>
+          <span class="header-title">PUB Manager</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-secondary" onclick="goBack()">← Back</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+    <div class="form-page-container">
+      <div class="section-header">
+        <h1>Add New Epic</h1>
+        <p class="section-subtitle">Create and track a new epic in the system</p>
+      </div>
+
+      <form id="epicForm">
+        <!-- Basic Information -->
+        <div class="form-section">
+          <h2 class="form-section-title">Basic Information</h2>
+
+          <div class="two-column">
+            <div class="form-group">
+              <label class="form-label required-field">JIRA ID</label>
+              <input type="text" id="jiraId" class="form-input" placeholder="e.g., EPIC-1234" required>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label required-field">Priority</label>
+              <select id="priority" class="form-input" required>
+                <option value="">Select Priority</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <div class="error-message"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">JIRA Link</label>
+            <input type="url" id="jiraLink" class="form-input" placeholder="https://jira.example.com/browse/EPIC-1234">
+            <div class="error-message"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label required-field">Epic Name</label>
+            <input type="text" id="title" class="form-input" placeholder="Name of the epic" required>
+            <div class="error-message"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Vision & Goals</label>
+            <textarea id="description" class="form-input" placeholder="Describe the vision and goals of this epic..." style="resize: vertical; min-height: 120px;"></textarea>
+            <div class="error-message"></div>
+          </div>
+        </div>
+
+        <!-- Epic Details -->
+        <div class="form-section">
+          <h2 class="form-section-title">Epic Details</h2>
+
+          <div class="two-column">
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select id="status" class="form-input">
+                <option value="">Select Status</option>
+                <option value="Planning">Planning</option>
+                <option value="In Progress">In Progress</option>
+                <option value="In Review">In Review</option>
+                <option value="Completed">Completed</option>
+                <option value="On Hold">On Hold</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Initiative</label>
+              <input type="text" id="initiative" class="form-input" placeholder="Related initiative or program">
+              <div class="error-message"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Scope & Deliverables</label>
+            <textarea id="scope" class="form-input" placeholder="List the scope and key deliverables..." style="resize: vertical; min-height: 100px;"></textarea>
+            <div class="error-message"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Business Impact</label>
+            <textarea id="businessImpact" class="form-input" placeholder="Describe the expected business impact..." style="resize: vertical; min-height: 100px;"></textarea>
+            <div class="error-message"></div>
+          </div>
+        </div>
+
+        <!-- Assignment & Timeline -->
+        <div class="form-section">
+          <h2 class="form-section-title">Assignment & Timeline</h2>
+
+          <div class="two-column">
+            <div class="form-group">
+              <label class="form-label required-field">Epic Lead</label>
+              <input type="text" id="assignee" class="form-input" placeholder="Team member name" required>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Stakeholders</label>
+              <input type="text" id="stakeholders" class="form-input" placeholder="Key stakeholders">
+              <div class="error-message"></div>
+            </div>
+          </div>
+
+          <div class="two-column">
+            <div class="form-group">
+              <label class="form-label">Target Start Date</label>
+              <input type="date" id="startDate" class="form-input">
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Target End Date</label>
+              <input type="date" id="dueDate" class="form-input">
+              <div class="error-message"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-section" style="border: none; box-shadow: none; padding: 0;">
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="goBack()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Epic</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    // Check authentication
+    if (!sessionStorage.getItem('loggedInUser')) {
+      window.location.href = 'login.html';
+    }
+
+    function goBack() {
+      window.location.href = 'index.html';
+    }
+
+    function validateForm() {
+      const jiraId = document.getElementById('jiraId').value.trim();
+      const priority = document.getElementById('priority').value;
+      const title = document.getElementById('title').value.trim();
+      const assignee = document.getElementById('assignee').value.trim();
+
+      if (!jiraId || !priority || !title || !assignee) {
+        alert('Please fill in all required fields');
+        return false;
+      }
+
+      return true;
+    }
+
+    // Form submission
+    document.getElementById('epicForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      if (!validateForm()) {
+        return;
+      }
+
+      try {
+        const submitBtn = e.target.querySelector('[type="submit"]');
+        submitBtn.disabled = true;
+
+        const epic = {
+          jiraId: document.getElementById('jiraId').value.trim(),
+          jiraLink: document.getElementById('jiraLink').value.trim(),
+          priority: document.getElementById('priority').value,
+          title: document.getElementById('title').value.trim(),
+          description: document.getElementById('description').value.trim(),
+          status: document.getElementById('status').value || 'Planning',
+          initiative: document.getElementById('initiative').value.trim(),
+          scope: document.getElementById('scope').value.trim(),
+          businessImpact: document.getElementById('businessImpact').value.trim(),
+          assignee: document.getElementById('assignee').value.trim(),
+          stakeholders: document.getElementById('stakeholders').value.trim(),
+          startDate: document.getElementById('startDate').value,
+          dueDate: document.getElementById('dueDate').value
+        };
+
+        // Call Firestore API
+        await api.addEpic(epic);
+
+        alert('Epic created successfully!');
+        window.location.href = 'index.html';
+      } catch (error) {
+        alert('Error: ' + error.message);
+        e.target.querySelector('[type="submit"]').disabled = false;
+      }
+    });
+  </script>
+
+  <script src="api-service.js"></script>
+  <script src="app-firestore.js"></script>
+</body>
+</html>
